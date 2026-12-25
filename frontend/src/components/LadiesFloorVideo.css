@@ -1,0 +1,63 @@
+/* ============================================================
+   TTZ LADIES FLOOR VIDEO — Full-width cinematic video section
+   ============================================================ */
+
+.ladies-floor-video {
+  position: relative;
+  width: 100%;
+  background: var(--bg-base, #0C0C0C);
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.ladies-floor-video__stage {
+  position: relative;
+  width: 100%;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  line-height: 0;
+}
+
+.ladies-floor-video__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100vh;
+  object-fit: cover;
+  object-position: center center;
+  background: var(--bg-void, #060606);
+}
+
+/* Subtle top/bottom edge feathering into #0C0C0C so section seams blend naturally */
+.ladies-floor-video::before,
+.ladies-floor-video::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 48px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ladies-floor-video::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(13, 13, 13, 0.85) 0%, transparent 100%);
+}
+
+.ladies-floor-video::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(12, 12, 12, 0.85) 0%, transparent 100%);
+}
+
+@media (max-width: 768px) {
+  .ladies-floor-video__media {
+    max-height: 85vh;
+  }
+
+  .ladies-floor-video::before,
+  .ladies-floor-video::after {
+    height: 28px;
+  }
+}
+

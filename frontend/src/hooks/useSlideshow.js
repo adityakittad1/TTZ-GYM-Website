@@ -1,63 +1,84 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 /**
- * useSlideshow — manages hero background image slideshow
+ * useSlideshow — manages hero background 3D carousel state
+ * Tracks currentIndex, prevIndex, and direction for seamless overlapping
+ * 3D transitions with zero blank frames.
+ *
  * @param {string[]} images - array of image paths/URLs
  * @param {number} interval - ms between slides (default 6000)
- * @returns {{ currentIndex, nextIndex, isTransitioning, goTo, goNext, goPrev, pause, resume }}
  */
 const useSlideshow = (images = [], interval = 6000) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [nextIndex, setNextIndex] = useState(1 % Math.max(images.length, 1));
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [state, setState] = useState({
+    currentIndex: 0,
+    prevIndex: null,
+    direction: 1,
+  });
   const [isPaused, setIsPaused] = useState(false);
+  const timerRef = useRef(null);
+
+  const count = images.length;
 
   const advance = useCallback(() => {
-    if (images.length <= 1) return;
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrentIndex((prev) => {
-        const next = (prev + 1) % images.length;
-        setNextIndex((next + 1) % images.length);
-        return next;
-      });
-      setIsTransitioning(false);
-    }, 1200); // crossfade duration
-  }, [images.length]);
+    if (count <= 1) return;
+    setState((prev) => ({
+      currentIndex: (prev.currentIndex + 1) % count,
+      prevIndex: prev.currentIndex,
+      direction: 1,
+    }));
+  }, [count]);
 
   useEffect(() => {
-    if (isPaused || images.length <= 1) return;
-    const timer = setInterval(advance, interval);
-    return () => clearInterval(timer);
-  }, [advance, interval, isPaused, images.length]);
+    if (isPaused || count <= 1) return;
+    timerRef.current = setInterval(advance, interval);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [advance, interval, isPaused, count]);
 
-  const goTo = useCallback((index) => {
-    if (index === currentIndex) return;
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrentIndex(index);
-      setNextIndex((index + 1) % images.length);
-      setIsTransitioning(false);
-    }, 1200);
-  }, [currentIndex, images.length]);
+  const goTo = useCallback(
+    (index) => {
+      if (count <= 1) return;
+      setState((prev) => {
+        if (index === prev.currentIndex) return prev;
+        const dir = index > prev.currentIndex ? 1 : -1;
+        return {
+          currentIndex: index,
+          prevIndex: prev.currentIndex,
+          direction: dir,
+        };
+      });
+    },
+    [count]
+  );
 
   const goNext = useCallback(() => {
-    goTo((currentIndex + 1) % images.length);
-  }, [currentIndex, images.length, goTo]);
+    advance();
+  }, [advance]);
 
   const goPrev = useCallback(() => {
-    goTo((currentIndex - 1 + images.length) % images.length);
-  }, [currentIndex, images.length, goTo]);
+    if (count <= 1) return;
+    setState((prev) => ({
+      currentIndex: (prev.currentIndex - 1 + count) % count,
+      prevIndex: prev.currentIndex,
+      direction: -1,
+    }));
+  }, [count]);
+
+  const pause = useCallback(() => setIsPaused(true), []);
+  const resume = useCallback(() => setIsPaused(false), []);
 
   return {
-    currentIndex,
-    nextIndex,
-    isTransitioning,
+    currentIndex: state.currentIndex,
+    prevIndex: state.prevIndex,
+    direction: state.direction,
+    nextIndex: (state.currentIndex + 1) % Math.max(count, 1),
+    isTransitioning: false,
     goTo,
     goNext,
     goPrev,
-    pause: () => setIsPaused(true),
-    resume: () => setIsPaused(false),
+    pause,
+    resume,
   };
 };
 

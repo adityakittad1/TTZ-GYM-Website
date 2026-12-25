@@ -75,7 +75,7 @@ const Contact = () => {
           rel="noopener noreferrer"
           className="contact__info-link"
         >
-          Satara Parisar, Chhatrapati Sambhajinagar
+          Plot No 11, Gut No 142, near Ayappa Temple, Beedpass, Satara Deolai Parisar, Chhatrapati Sambhajinagar, Maharashtra 431009
         </a>
       ),
     },

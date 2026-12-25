@@ -94,6 +94,7 @@ const TeamSection = () => {
                     src={t.image}
                     alt={t.name}
                     className="team-section__trainer-img"
+                    data-parallax-img
                     loading="lazy"
                     decoding="async"
                   />

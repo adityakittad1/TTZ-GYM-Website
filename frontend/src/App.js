@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { SiteSettingsProvider } from './context/SiteSettingsContext';
 import './App.css';
@@ -6,8 +6,10 @@ import './App.css';
 // Navigation
 import Header from './components/Header';
 
-// Hero
+// Hero & 3D Ladies' Floor Experience (lazy-loaded with video fallback)
 import Hero from './components/Hero';
+import LadiesFloorVideo from './components/LadiesFloorVideo';
+const LadiesFloor3D = lazy(() => import('./components/LadiesFloor3D'));
 
 // 8-section structure (down from 12+)
 import AboutStats    from './components/AboutStats';      // About + Stats merged
@@ -19,14 +21,16 @@ import Gallery       from './components/Gallery';         // Editorial mosaic
 import Conversion    from './components/Conversion';      // Testimonials + FinalCTA merged
 import ContactFooter from './components/ContactFooter';   // Contact + Footer merged
 
-// Floating action
+// Floating action & scroll progress rail
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import ScrollProgressRail from './components/ScrollProgressRail';
 
 // Brand entrance — shown once per page load on the main site
 import Preloader from './components/Preloader';
 
-// Admin panel (unchanged)
+// Admin & SEO Landing Pages
 import Admin from './components/Admin';
+import { SeoLandingPage, NotFoundPage } from './pages/SeoLandingPage';
 
 /**
  * TTZ FITNESS — 8-section structure
@@ -38,6 +42,9 @@ const MainSite = () => (
     <Header />
     <main>
       <Hero />
+      <Suspense fallback={<LadiesFloorVideo />}>
+        <LadiesFloor3D />
+      </Suspense>
       <AboutStats />
       <Services />
       <LadiesOnly />
@@ -47,6 +54,7 @@ const MainSite = () => (
       <Conversion />
     </main>
     <ContactFooter />
+    <ScrollProgressRail />
     <FloatingWhatsApp />
   </div>
 );
@@ -105,8 +113,12 @@ function App() {
         )}
 
         <Routes>
-          <Route path="/"      element={<MainSite />} />
-          <Route path="/admin" element={<Admin />} />
+          <Route path="/"                     element={<MainSite />} />
+          <Route path="/ladies-fitness-floor" element={<SeoLandingPage pageKey="ladies" />} />
+          <Route path="/programs"             element={<SeoLandingPage pageKey="programs" />} />
+          <Route path="/membership"           element={<SeoLandingPage pageKey="membership" />} />
+          <Route path="/admin"                element={<Admin />} />
+          <Route path="*"                     element={<NotFoundPage />} />
         </Routes>
       </Router>
     </SiteSettingsProvider>

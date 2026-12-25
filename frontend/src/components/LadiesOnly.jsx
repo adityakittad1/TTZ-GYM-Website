@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { MessageCircle, Check } from 'lucide-react';
 import useGSAPReveal from '../hooks/useGSAPReveal';
 import './LadiesOnly.css';
@@ -34,7 +35,7 @@ const LadiesOnly = () => {
           </h2>
           
           <p className="ladies-only__desc" data-stagger-child>
-            A comfortable and focused fitness environment designed exclusively for women. Train with confidence, privacy, and expert support.
+            A comfortable and focused fitness environment designed exclusively for women in Chhatrapati Sambhajinagar (Aurangabad). Train with confidence, privacy, and expert support at our Satara Deolai Parisar studio.
           </p>
 
           <ul className="ladies-only__features" data-stagger-child>
@@ -58,6 +59,9 @@ const LadiesOnly = () => {
               <MessageCircle size={16} />
               ENQUIRE NOW ON WHATSAPP
             </a>
+            <Link to="/ladies-fitness-floor" className="btn-secondary">
+              FLOOR DETAILS
+            </Link>
           </div>
         </div>
         

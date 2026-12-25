@@ -1,0 +1,147 @@
+/* ============================================================
+   TTZ ARCHITECTURAL FLOOR ENTRANCE — Hero Directory Plaque
+   ============================================================ */
+
+.floor-entrance {
+  position: absolute;
+  right: var(--space-2xl, 64px);
+  top: calc(var(--header-total-h, 112px) + 28px);
+  z-index: 12;
+  display: flex;
+  align-items: stretch;
+  width: 300px;
+  background: rgba(11, 11, 14, 0.88);
+  border: 1px solid rgba(200, 162, 74, 0.24);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    border-color 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.floor-entrance:hover {
+  border-color: rgba(200, 162, 74, 0.58);
+  transform: translateY(-2px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(200, 162, 74, 0.12);
+}
+
+/* Signature TTZ yellow architectural light strip */
+.floor-entrance__accent-bar {
+  width: 3px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--gold-light, #DEBB68) 0%,
+    var(--gold, #C8A24A) 65%,
+    rgba(200, 162, 74, 0.25) 100%
+  );
+  box-shadow: 0 0 14px rgba(200, 162, 74, 0.45);
+}
+
+.floor-entrance__body {
+  padding: 18px 20px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.floor-entrance__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold, #C8A24A);
+}
+
+.floor-entrance__dot {
+  width: 3px;
+  height: 3px;
+  background: rgba(200, 162, 74, 0.6);
+}
+
+.floor-entrance__zone {
+  color: rgba(242, 237, 227, 0.55);
+}
+
+.floor-entrance__title {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: 1.55rem;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  color: var(--text-primary, #F2EDE3);
+  margin: 0;
+}
+
+.floor-entrance__desc {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(242, 237, 227, 0.65);
+  margin: 0 0 4px 0;
+}
+
+.floor-entrance__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(200, 162, 74, 0.10);
+  border: 1px solid rgba(200, 162, 74, 0.35);
+  color: var(--gold-light, #DEBB68);
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.floor-entrance__cta:hover {
+  background: var(--gold, #C8A24A);
+  border-color: var(--gold, #C8A24A);
+  color: #060606;
+}
+
+.floor-entrance__cta-icon {
+  transition: transform 0.25s ease;
+}
+
+.floor-entrance__cta:hover .floor-entrance__cta-icon {
+  transform: translate(2px, 2px);
+}
+
+/* Tablet & Mobile: keep clear of hero title and primary CTAs */
+@media (max-width: 1100px) {
+  .floor-entrance {
+    width: 268px;
+    right: var(--space-lg, 24px);
+  }
+}
+
+@media (max-width: 900px) {
+  .floor-entrance {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: calc(100% - 32px);
+    max-width: 380px;
+    margin: 24px var(--space-md, 16px) 0 var(--space-md, 16px);
+  }
+}
+

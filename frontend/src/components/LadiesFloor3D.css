@@ -1,0 +1,73 @@
+/* ============================================================
+   TTZ LADIES FLOOR 3D — Architectural Two-Floor Transition
+   ============================================================ */
+
+.ladies-floor-3d {
+  position: relative;
+  width: 100%;
+  height: 220vh;
+  background: var(--bg-void, #060606);
+}
+
+.ladies-floor-3d__viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-void, #060606);
+}
+
+/* Native video layer — sits cleanly behind the parting 3D doorway */
+.ladies-floor-3d__video-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-void, #060606);
+}
+
+.ladies-floor-3d__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  background: var(--bg-void, #060606);
+}
+
+/* On portrait/tall screens, keep 16:9 video uncropped so embedded text stays 100% visible */
+@media (max-aspect-ratio: 16/9) {
+  .ladies-floor-3d__video {
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+  }
+}
+
+/* Transparent Three.js canvas layered over the video */
+.ladies-floor-3d__canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ladies-floor-3d__canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .ladies-floor-3d {
+    height: 165vh;
+  }
+}

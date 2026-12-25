@@ -190,6 +190,25 @@ const useGSAPReveal = (options = {}) => {
           },
         });
       });
+
+      // ── Subtle editorial photo parallax ──
+      container.querySelectorAll('[data-parallax-img]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { yPercent: -5, scale: 1.08 },
+          {
+            yPercent: 5,
+            scale: 1.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el.parentElement || el,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          }
+        );
+      });
     }, container);
 
     return () => {

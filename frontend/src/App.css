@@ -10,7 +10,7 @@
 .App {
   min-height: 100vh;
   background: var(--bg-base);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 

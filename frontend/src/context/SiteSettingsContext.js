@@ -11,7 +11,7 @@ export const SiteSettingsProvider = ({ children }) => {
     phoneAlt: "8668891406",
     whatsappNumber: "919028468563",
     instagramUrl: "https://www.instagram.com/ttz_fitness_24/",
-    locationName: "Satara Parisar, Chhatrapati Sambhajinagar",
+    locationName: "Plot No 11, Gut No 142, near Ayappa Temple, Beedpass, Satara Deolai Parisar, Chhatrapati Sambhajinagar, Maharashtra 431009",
     locationMapUrl: "https://maps.app.goo.gl/DY5aPzJaSD6x7QKH9",
     timingMorning: "Morning: 5:00 – 10:00 AM",
     timingEvening: "Evening: 5:00 – 10:00 PM"

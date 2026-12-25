@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import useSlideshow from '../hooks/useSlideshow';
 import { SiteSettingsContext } from '../context/SiteSettingsContext';
+import LadiesFloorEntrance from './LadiesFloorEntrance';
 import './Hero.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,6 +48,9 @@ const Hero = () => {
 
   const heroRef          = useRef(null);
   const slideshowRef     = useRef(null);
+  const depthStageRef    = useRef(null);
+  const lightWashRef     = useRef(null);
+  const slideRefs        = useRef([]);
   const eyebrowRef       = useRef(null);
   const announcementRef  = useRef(null);
   const titleLine1Ref    = useRef(null);
@@ -211,7 +215,144 @@ const Hero = () => {
     };
   }, []);
 
-  const { currentIndex, isTransitioning, goTo, pause, resume } = useSlideshow(heroImages, slideDuration);
+  const { currentIndex, prevIndex, direction, goTo, pause, resume } = useSlideshow(heroImages, slideDuration);
+
+  // Preload all hero images so 3D transitions never flash or stall
+  useEffect(() => {
+    heroImages.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, [heroImages]);
+
+  // ── 3D Cinematic Carousel Transition (GSAP) ──
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
+    const incomingEl = slideRefs.current[currentIndex];
+    const outgoingEl = prevIndex !== null ? slideRefs.current[prevIndex] : null;
+
+    if (!incomingEl) return;
+
+    // Reset all non-participating slides cleanly
+    slideRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      if (idx !== currentIndex && idx !== prevIndex) {
+        gsap.set(el, { opacity: 0, zIndex: 0, visibility: 'hidden' });
+      }
+    });
+
+    if (prefersReducedMotion || prevIndex === null) {
+      gsap.set(incomingEl, {
+        opacity: 1,
+        zIndex: 2,
+        visibility: 'visible',
+        x: 0,
+        z: 0,
+        rotateY: 0,
+        scale: 1,
+      });
+      return;
+    }
+
+    const depthIn = isMobile ? -40 : -140;
+    const depthOut = isMobile ? -60 : -180;
+    const rotIn = isMobile ? 0 : 3.5 * direction;
+    const rotOut = isMobile ? 0 : -4 * direction;
+
+    gsap.killTweensOf([incomingEl, outgoingEl].filter(Boolean));
+
+    if (outgoingEl && outgoingEl !== incomingEl) {
+      gsap.set(outgoingEl, { zIndex: 1, visibility: 'visible' });
+      gsap.to(outgoingEl, {
+        opacity: 0,
+        z: depthOut,
+        rotateY: rotOut,
+        scale: 0.94,
+        duration: 1.35,
+        ease: 'power3.inOut',
+        onComplete: () => {
+          gsap.set(outgoingEl, { visibility: 'hidden', zIndex: 0 });
+        },
+      });
+    }
+
+    gsap.set(incomingEl, {
+      zIndex: 2,
+      visibility: 'visible',
+      transformPerspective: 1400,
+    });
+
+    gsap.fromTo(
+      incomingEl,
+      {
+        opacity: 0,
+        z: depthIn,
+        rotateY: rotIn,
+        scale: 1.07,
+      },
+      {
+        opacity: 1,
+        z: 0,
+        rotateY: 0,
+        scale: 1,
+        duration: 1.45,
+        ease: 'power3.out',
+      }
+    );
+  }, [currentIndex, prevIndex, direction]);
+
+  // ── Desktop Mouse-Responsive 3D Depth & Lighting ──
+  useEffect(() => {
+    const stage = depthStageRef.current;
+    const light = lightWashRef.current;
+    const hero = heroRef.current;
+    if (!stage || !hero) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    if (prefersReducedMotion || !hasFinePointer) return;
+
+    const rxTo = gsap.quickTo(stage, 'rotateX', { duration: 0.9, ease: 'power3.out' });
+    const ryTo = gsap.quickTo(stage, 'rotateY', { duration: 0.9, ease: 'power3.out' });
+    const xTo = gsap.quickTo(stage, 'x', { duration: 0.9, ease: 'power3.out' });
+    const yTo = gsap.quickTo(stage, 'y', { duration: 0.9, ease: 'power3.out' });
+    const lxTo = light ? gsap.quickTo(light, 'xPercent', { duration: 1.1, ease: 'power3.out' }) : null;
+    const lyTo = light ? gsap.quickTo(light, 'yPercent', { duration: 1.1, ease: 'power3.out' }) : null;
+
+    const onPointerMove = (e) => {
+      const rect = hero.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+      ryTo(nx * 2.2);
+      rxTo(-ny * 1.5);
+      xTo(-nx * 14);
+      yTo(-ny * 10);
+      if (lxTo && lyTo) {
+        lxTo(nx * 6);
+        lyTo(ny * 6);
+      }
+    };
+
+    const onPointerLeave = () => {
+      rxTo(0);
+      ryTo(0);
+      xTo(0);
+      yTo(0);
+      if (lxTo && lyTo) {
+        lxTo(0);
+        lyTo(0);
+      }
+    };
+
+    hero.addEventListener('pointermove', onPointerMove, { passive: true });
+    hero.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    return () => {
+      hero.removeEventListener('pointermove', onPointerMove);
+      hero.removeEventListener('pointerleave', onPointerLeave);
+    };
+  }, []);
 
   const scrollDown = () => {
     const about = document.getElementById('about');
@@ -233,24 +374,27 @@ const Hero = () => {
       onMouseEnter={pause}
       onMouseLeave={resume}
     >
-      {/* ── Background Slideshow ── */}
+      {/* ── Background 3D Cinematic Carousel ── */}
       <div className="hero__slideshow" aria-hidden="true" ref={slideshowRef}>
-        {heroImages.map((src, i) => (
-          <div
-            key={src}
-            className={`hero__slide ${i === currentIndex ? 'hero__slide--active' : ''} ${
-              i === currentIndex && isTransitioning ? 'hero__slide--transitioning' : ''
-            }`}
-          >
-            <img
-              src={src}
-              alt={`TTZ Fitness gym ${i + 1}`}
-              className="hero__slide-img"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </div>
-        ))}
+        <div className="hero__slideshow-depth" ref={depthStageRef}>
+          {heroImages.map((src, i) => (
+            <div
+              key={src}
+              ref={(el) => { slideRefs.current[i] = el; }}
+              className={`hero__slide ${i === currentIndex ? 'hero__slide--active' : ''}`}
+            >
+              <img
+                src={src}
+                alt={`TTZ Fitness gym ${i + 1}`}
+                className="hero__slide-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+        {/* Subtle mouse-responsive ambient light wash */}
+        <div className="hero__light-wash" ref={lightWashRef} />
         {/* Cinematic directional overlays */}
         <div className="hero__overlay" />
         <div className="hero__overlay-bottom" />
@@ -316,6 +460,9 @@ const Hero = () => {
           </div>
         ))}
       </div>
+
+      {/* ── Ladies' Fitness Floor Architectural Entrance ── */}
+      <LadiesFloorEntrance />
 
       {/* ── Slide counter (bottom-left) ── */}
       <div

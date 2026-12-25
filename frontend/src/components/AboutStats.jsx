@@ -32,6 +32,7 @@ const AboutStats = () => {
             src="/images/gym1.webp"
             alt="TTZ Fitness training floor"
             className="about-stats__photo"
+            data-parallax-img
             loading="lazy"
             decoding="async"
           />

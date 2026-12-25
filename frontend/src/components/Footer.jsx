@@ -110,7 +110,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="footer__link"
                 >
-                  Chhatrapati Sambhajinagar, Maharashtra
+                  Plot No 11, Gut No 142, near Ayappa Temple, Beedpass, Satara Deolai Parisar, Chhatrapati Sambhajinagar, Maharashtra 431009
                 </a>
               </li>
               <li className="footer__contact-item">
