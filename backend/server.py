@@ -88,10 +88,77 @@ class SiteSettings(BaseModel):
     phoneAlt: str = Field(default="8668891406")
     whatsappNumber: str = Field(default="919028468563")
     instagramUrl: str = Field(default="https://www.instagram.com/ttz_fitness_24/")
-    locationName: str = Field(default="Satara Parisar, Chhatrapati Sambhajinagar")
+    locationName: str = Field(default="Plot No 11, Gut No 142, near Ayappa Temple, Beedpass, Satara Deolai Parisar, Chhatrapati Sambhajinagar, Maharashtra 431009")
     locationMapUrl: str = Field(default="https://maps.app.goo.gl/DY5aPzJaSD6x7QKH9")
     timingMorning: str = Field(default="Morning: 5:00 – 10:00 AM")
     timingEvening: str = Field(default="Evening: 5:00 – 10:00 PM")
+
+class MembershipPlan(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    duration: str = Field(min_length=1, max_length=60)
+    price: str = Field(min_length=1, max_length=40)
+    bonus: Optional[str] = Field(default="")
+    description: Optional[str] = Field(default="")
+    features: List[str] = Field(default_factory=lambda: [
+        "All Equipment Access",
+        "Group Classes",
+        "Nutrition Guidance",
+        "Locker Facility",
+    ])
+    popular: bool = Field(default=False)
+    enabled: bool = Field(default=True)
+    sort_order: int = Field(default=0)
+
+class ChatbotFAQ(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    category: str = Field(default="General")
+    question: str = Field(min_length=1, max_length=200)
+    keywords: List[str] = Field(default_factory=list)
+    answer: str = Field(min_length=1, max_length=1500)
+    enabled: bool = Field(default=True)
+
+class ChatbotConfig(BaseModel):
+    enabled: bool = Field(default=True)
+    assistantName: str = Field(default="TTZ Fitness Assistant", min_length=1, max_length=60)
+    welcomeMessage: str = Field(
+        default="Hey! Welcome to TTZ Fitness 👋\n\nI'm your virtual fitness assistant. Looking for membership details, our Ladies' Fitness Floor, gym facilities or anything else?\n\nI'm here to help you!"
+    )
+    quickRepliesEnabled: bool = Field(default=True)
+    whatsappHandoffEnabled: bool = Field(default=True)
+    whatsappDefaultMessage: str = Field(
+        default="Hello TTZ Fitness! I visited your website and would like to know more about your gym and membership plans."
+    )
+    historyEnabled: bool = Field(default=True)
+    unknownFallbackMessage: str = Field(
+        default="That's a good question! I don't have verified information about that right now.\n\nOur TTZ Fitness team can help you with this directly."
+    )
+    ladiesFloorInfo: str = Field(
+        default="TTZ Fitness has a dedicated Ladies' Fitness Floor designed to provide women with a comfortable and dedicated workout environment.\n\nWould you like to know more about our gym or membership plans?"
+    )
+    unisexGymInfo: str = Field(
+        default="TTZ Fitness – The Transformation Zone operates as a unisex gym with a separate dedicated Ladies' Fitness Floor, so every member can train comfortably."
+    )
+    facilitiesInfo: str = Field(
+        default="TTZ Fitness offers weight training, cardio, personal training, nutrition guidance, and group classes (Yoga, Zumba, Aerobics, Meditation), along with locker facilities.\n\nFor the latest details about specific equipment, please contact our team directly on WhatsApp."
+    )
+    personalTrainingInfo: str = Field(
+        default="TTZ Fitness offers one-on-one personal training and nutrition coaching tailored to your goals. For trainer availability and personal training details, please connect with our team on WhatsApp or call us."
+    )
+    faqs: List[ChatbotFAQ] = Field(default_factory=list)
+
+class LeadSubmission(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+    phone: str = Field(min_length=8, max_length=20)
+    preferredContact: str = Field(default="WhatsApp")
+    interest: Optional[str] = Field(default="Membership Enquiry")
+    consent: bool = Field(default=False)
+
+DEFAULT_MEMBERSHIP_PLANS = [
+    MembershipPlan(id="plan-1m", duration="1 Month", price="₹999", bonus="", description="Flexible monthly access", popular=False, enabled=True, sort_order=0),
+    MembershipPlan(id="plan-3m", duration="3 Months", price="₹2,499", bonus="1 Month Free", description="Quarter transformation plan", popular=False, enabled=True, sort_order=1),
+    MembershipPlan(id="plan-6m", duration="6 Months", price="₹4,499", bonus="2 Months Free", description="Best value transformation plan", popular=True, enabled=True, sort_order=2),
+    MembershipPlan(id="plan-12m", duration="12 Months", price="₹7,999", bonus="3 Months Free", description="Full-year commitment", popular=False, enabled=True, sort_order=3),
+]
 
 
 # ══════════════════════════════════════════════════════════
@@ -316,6 +383,107 @@ async def update_site_settings(
     db_data['settings']['site_details'] = settings.model_dump()
     save_db(db_data)
     return settings
+
+
+# ══════════════════════════════════════════════════════════
+#  MEMBERSHIP PLANS ROUTES (PUBLIC + ADMIN)
+# ══════════════════════════════════════════════════════════
+
+def _get_stored_plans(db_data: dict) -> List[MembershipPlan]:
+    raw = db_data.get('membership_plans')
+    if not raw:
+        return list(DEFAULT_MEMBERSHIP_PLANS)
+    plans = [MembershipPlan(**p) for p in raw]
+    plans.sort(key=lambda x: x.sort_order)
+    return plans
+
+@api_router.get('/membership-plans', response_model=List[MembershipPlan])
+async def get_public_membership_plans():
+    """Public endpoint — returns only enabled membership plans in sort order."""
+    db_data = load_db()
+    plans = _get_stored_plans(db_data)
+    return [p for p in plans if p.enabled]
+
+@api_router.get('/admin/membership-plans', response_model=List[MembershipPlan])
+async def get_admin_membership_plans(_admin: str = Depends(get_current_admin)):
+    """Admin endpoint — returns all membership plans including disabled."""
+    db_data = load_db()
+    return _get_stored_plans(db_data)
+
+@api_router.put('/admin/membership-plans', response_model=List[MembershipPlan])
+async def update_admin_membership_plans(
+    plans: List[MembershipPlan],
+    _admin: str = Depends(get_current_admin)
+):
+    """Admin endpoint — validates and persists membership plans."""
+    db_data = load_db()
+    normalized = []
+    for idx, plan in enumerate(plans):
+        d = plan.model_dump()
+        d['sort_order'] = idx
+        normalized.append(d)
+    db_data['membership_plans'] = normalized
+    save_db(db_data)
+    return [MembershipPlan(**p) for p in normalized]
+
+
+# ══════════════════════════════════════════════════════════
+#  CHATBOT KNOWLEDGE BASE ROUTES (PUBLIC + ADMIN)
+# ══════════════════════════════════════════════════════════
+
+@api_router.get('/chatbot/config', response_model=ChatbotConfig)
+async def get_public_chatbot_config():
+    """Public endpoint — returns published chatbot config with only enabled FAQs."""
+    db_data = load_db()
+    raw = db_data.get('chatbot_config')
+    cfg = ChatbotConfig(**raw) if raw else ChatbotConfig()
+    cfg.faqs = [f for f in cfg.faqs if f.enabled]
+    return cfg
+
+@api_router.get('/admin/chatbot/config', response_model=ChatbotConfig)
+async def get_admin_chatbot_config(_admin: str = Depends(get_current_admin)):
+    """Admin endpoint — returns full chatbot config including disabled FAQs."""
+    db_data = load_db()
+    raw = db_data.get('chatbot_config')
+    return ChatbotConfig(**raw) if raw else ChatbotConfig()
+
+@api_router.put('/admin/chatbot/config', response_model=ChatbotConfig)
+async def update_admin_chatbot_config(
+    config: ChatbotConfig,
+    _admin: str = Depends(get_current_admin)
+):
+    """Admin endpoint — validates and persists chatbot knowledge base and controls."""
+    db_data = load_db()
+    db_data['chatbot_config'] = config.model_dump()
+    save_db(db_data)
+    return config
+
+@api_router.post('/admin/chatbot/reset', response_model=ChatbotConfig)
+async def reset_admin_chatbot_config(_admin: str = Depends(get_current_admin)):
+    """Admin endpoint — resets chatbot config to verified defaults."""
+    db_data = load_db()
+    default_cfg = ChatbotConfig()
+    db_data['chatbot_config'] = default_cfg.model_dump()
+    save_db(db_data)
+    return default_cfg
+
+
+# ══════════════════════════════════════════════════════════
+#  LEAD SUBMISSION ROUTE (CONSENT-BASED)
+# ══════════════════════════════════════════════════════════
+
+@api_router.post('/leads')
+async def submit_lead(lead: LeadSubmission):
+    """Store a consent-verified membership enquiry lead."""
+    if not lead.consent:
+        raise HTTPException(status_code=400, detail='Consent is required before submitting contact details.')
+    db_data = load_db()
+    doc = lead.model_dump()
+    doc['id'] = str(uuid.uuid4())
+    doc['created_at'] = datetime.now(timezone.utc).isoformat()
+    db_data.setdefault('leads', []).append(doc)
+    save_db(db_data)
+    return {'status': 'saved', 'id': doc['id']}
 
 
 # ══════════════════════════════════════════════════════════

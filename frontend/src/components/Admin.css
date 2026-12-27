@@ -384,3 +384,121 @@
   .admin__img-card { flex-wrap: wrap; }
   .admin__img-actions { width: 100%; justify-content: flex-end; }
 }
+
+
+/* ── Membership & Chatbot Managers ── */
+.admin-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.admin-subhead__note {
+  font-size: 0.78rem;
+  color: #8a847c;
+  margin: 4px 0 0;
+}
+
+.admin-subhead__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-plan-row {
+  padding: 14px;
+  background: #0e0e11;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+.admin-plan-row--disabled {
+  opacity: 0.55;
+}
+
+.admin-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.admin-plan-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.admin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.admin-plan-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.admin-preview {
+  margin-top: 1rem;
+  padding: 14px;
+  background: #0a0a0d;
+  border: 1px dashed rgba(200, 162, 74, 0.45);
+  border-radius: 8px;
+}
+
+.admin-preview__title {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #c8a24a;
+  margin-bottom: 8px;
+}
+
+.admin-preview__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-preview__card {
+  padding: 8px 12px;
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  font-size: 0.84rem;
+}
+
+.admin-preview__tag {
+  margin-left: 8px;
+  font-size: 0.7rem;
+  color: #c8a24a;
+}
+
+.admin-preview__bubble {
+  padding: 10px 14px;
+  background: #17171c;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: pre-line;
+}
+
+.admin-footer-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 1.25rem;
+}

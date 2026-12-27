@@ -358,8 +358,11 @@
    ============================================================ */
 @media (max-width: 900px) {
   .hero {
-    padding-top: 64px;
-    padding-bottom: 100px;
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    padding-top: 96px;
+    padding-bottom: 112px;
     align-items: flex-start;
     justify-content: flex-end;
   }
@@ -404,16 +407,23 @@
 
 @media (max-width: 480px) {
   .hero__title {
-    font-size: clamp(3rem, 16vw, 4.5rem);
+    font-size: clamp(2.85rem, 15vw, 4.5rem);
   }
 
   .hero__tagline {
     font-size: 0.875rem;
+    margin-bottom: 28px;
   }
 
   .hero__actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hero__actions .btn-primary,
+  .hero__actions .btn-secondary {
+    width: 100%;
   }
 
   .hero__counter {

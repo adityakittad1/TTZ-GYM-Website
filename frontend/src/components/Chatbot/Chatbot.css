@@ -1,0 +1,573 @@
+/* ============================================================
+   EVOLTAI 3D AI ASSISTANT — Deep Navy, Charcoal, Electric Blue, Purple & Orange
+   ============================================================ */
+
+.ttz-bot-root {
+  position: fixed;
+  bottom: 18px;
+  right: 96px;
+  z-index: 1500;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Subtle Introduction Label ── */
+.evolt-intro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 7px 12px;
+  background: rgba(11, 15, 28, 0.92);
+  border: 1px solid rgba(46, 139, 255, 0.32);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: evoltIntroIn 0.3s ease-out;
+}
+
+@keyframes evoltIntroIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.evolt-intro__text {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f5f4f8;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.evolt-intro__close {
+  background: none;
+  border: none;
+  padding: 2px;
+  color: rgba(245, 244, 248, 0.55);
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.evolt-intro__close:hover {
+  color: #f5f4f8;
+}
+
+/* ── 3D Floating Launcher (132 x 88 desktop — exact 1.5:1 ratio) ── */
+.evolt-launcher {
+  width: 132px;
+  height: 88px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.48));
+}
+
+.evolt-launcher:active {
+  transform: scale(0.95);
+}
+
+.evolt-launcher:focus-visible {
+  outline: 2px solid #2e8bff;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.evolt-launcher--open {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+}
+
+.evolt-launcher__canvas,
+.evolt-launcher__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.evolt-launcher__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.evolt-launcher__badge {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2e8bff, #ff7b29);
+  border: 2px solid #080c18;
+}
+
+/* ── Chat Window (Desktop 400 x 600) ── */
+.ttz-bot-window {
+  position: fixed;
+  bottom: 94px;
+  right: 24px;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  height: 600px;
+  max-height: calc(100vh - 120px);
+  background: linear-gradient(180deg, #0b0f1c 0%, #080a12 100%);
+  border: 1px solid rgba(46, 139, 255, 0.26);
+  border-radius: 16px;
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(139, 77, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+  animation: evoltWindowIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes evoltWindowIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttz-bot-window {
+    animation: none;
+  }
+}
+
+/* ── Header (Layered Glass) ── */
+.ttz-bot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: rgba(15, 20, 36, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.ttz-bot-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ttz-bot-header__logo {
+  width: 44px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ttz-bot-header__name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f5f4f8;
+  line-height: 1.2;
+}
+
+.evolt-badge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #f5f4f8;
+  background: linear-gradient(90deg, rgba(46, 139, 255, 0.25), rgba(139, 77, 255, 0.28));
+  border: 1px solid rgba(139, 77, 255, 0.4);
+}
+
+.ttz-bot-header__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: rgba(245, 244, 248, 0.65);
+  margin-top: 2px;
+}
+
+.ttz-bot-header__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+}
+
+.ttz-bot-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ttz-bot-header__btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(245, 244, 248, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.ttz-bot-header__btn:hover {
+  color: #f5f4f8;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ttz-bot-header__btn:focus-visible {
+  outline: 2px solid #2e8bff;
+}
+
+/* ── Messages Area ── */
+.ttz-bot-messages {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ttz-bot-msg {
+  display: flex;
+  width: 100%;
+  animation: evoltMsgIn 0.2s ease-out;
+}
+
+@keyframes evoltMsgIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ttz-bot-msg--user {
+  justify-content: flex-end;
+}
+
+.ttz-bot-msg--bot {
+  justify-content: flex-start;
+}
+
+.ttz-bot-msg__bubble {
+  max-width: 85%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.52;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.ttz-bot-msg--bot .ttz-bot-msg__bubble {
+  background: #13182a;
+  color: #f5f4f8;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom-left-radius: 3px;
+}
+
+.ttz-bot-msg--user .ttz-bot-msg__bubble {
+  background: linear-gradient(135deg, #2e8bff 0%, #6f52ff 100%);
+  color: #ffffff;
+  font-weight: 500;
+  border-bottom-right-radius: 3px;
+}
+
+/* Typing indicator */
+.evolt-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 16px;
+}
+
+.evolt-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2e8bff;
+  animation: evoltPulse 1s infinite ease-in-out;
+}
+
+.evolt-typing span:nth-child(2) {
+  background: #8b4dff;
+  animation-delay: 0.15s;
+}
+
+.evolt-typing span:nth-child(3) {
+  background: #ff7b29;
+  animation-delay: 0.3s;
+}
+
+@keyframes evoltPulse {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+.ttz-bot-msg__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.ttz-bot-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #f5f4f8;
+  background: rgba(46, 139, 255, 0.14);
+  border: 1px solid rgba(46, 139, 255, 0.38);
+  border-radius: 7px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ttz-bot-action:hover {
+  background: rgba(46, 139, 255, 0.28);
+  border-color: #2e8bff;
+}
+
+.ttz-bot-action--whatsapp {
+  background: rgba(37, 211, 102, 0.14);
+  border-color: rgba(37, 211, 102, 0.42);
+  color: #5ee690;
+}
+
+.ttz-bot-action--whatsapp:hover {
+  background: #25d366;
+  color: #060606;
+}
+
+/* ── Quick Replies ── */
+.ttz-bot-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #0c101d;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.ttz-bot-quick__chip {
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #f5f4f8;
+  background: #141a2e;
+  border: 1px solid rgba(139, 77, 255, 0.28);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ttz-bot-quick__chip:hover {
+  border-color: #ff7b29;
+  background: rgba(255, 123, 41, 0.14);
+}
+
+/* ── Lead Form ── */
+.ttz-bot-lead {
+  background: #121729;
+  border: 1px solid rgba(46, 139, 255, 0.35);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ttz-bot-lead__title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ff7b29;
+}
+
+.ttz-bot-lead__note {
+  font-size: 0.72rem;
+  color: rgba(245, 244, 248, 0.68);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ttz-bot-lead__input {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  background: #080b14;
+  color: #f5f4f8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+
+.ttz-bot-lead__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.72rem;
+  color: rgba(245, 244, 248, 0.7);
+  line-height: 1.4;
+}
+
+.ttz-bot-lead__error {
+  font-size: 0.74rem;
+  color: #f87171;
+}
+
+.ttz-bot-lead__btns {
+  display: flex;
+  gap: 8px;
+}
+
+.ttz-bot-lead__submit {
+  flex: 1;
+  padding: 8px;
+  background: linear-gradient(135deg, #2e8bff, #8b4dff);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ttz-bot-lead__cancel {
+  padding: 8px 12px;
+  background: transparent;
+  color: rgba(245, 244, 248, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* ── Footer & Input ── */
+.ttz-bot-footer {
+  background: #0e1324;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 12px;
+  flex-shrink: 0;
+}
+
+.ttz-bot-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ttz-bot-input__field {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  background: #080b14;
+  color: #f5f4f8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+.ttz-bot-input__field:focus {
+  outline: none;
+  border-color: #2e8bff;
+}
+
+.ttz-bot-input__send {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2e8bff, #ff7b29);
+  color: #ffffff;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ttz-bot-input__send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ttz-bot-footer__bar {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.ttz-bot-footer__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #5ee690;
+  text-decoration: none;
+}
+
+.ttz-bot-footer__wa:hover {
+  text-decoration: underline;
+}
+
+/* ── Mobile Responsive & Safe Area Support ── */
+@media (max-width: 600px) {
+  .ttz-bot-root {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 84px;
+  }
+
+  .evolt-intro {
+    display: none;
+  }
+
+  .evolt-launcher {
+    width: 108px;
+    height: 72px;
+  }
+
+  .ttz-bot-window {
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    z-index: 1500;
+  }
+}

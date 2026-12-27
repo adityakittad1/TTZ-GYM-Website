@@ -256,13 +256,17 @@
   transform: translateY(-1px);
 }
 
-/* ── Mobile Hamburger ── */
+/* ── Mobile Hamburger (WCAG 44x44 minimum touch target) ── */
 .ttz-header__hamburger {
   display: none;
   background: none;
   border: 1px solid var(--border-light);
   border-radius: 3px;
-  padding: 9px 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
   transition:

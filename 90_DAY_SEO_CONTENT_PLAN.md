@@ -28,3 +28,4 @@
 8. **How to Build a Sustainable 5 AM or 5 PM Workout Routine** (`/blog/build-consistent-workout-routine`)
 9. **Combining Nutrition Guidance With Weight Training for Real Results** (`/blog/nutrition-and-weight-training-guide`)
 10. **How to Stay Consistent With Your Fitness Goals All Year** (`/blog/stay-consistent-fitness-goals`)
+

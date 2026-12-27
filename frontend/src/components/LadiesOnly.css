@@ -1,56 +1,57 @@
 /* ================================================================
-   LADIES-ONLY FITNESS SECTION
+   LADIES-ONLY FITNESS — Editorial Architectural Showcase
    ================================================================ */
 
 .ladies-only {
   background: var(--bg-void);
-  padding: 100px 0;
+  padding: 104px 0 96px;
+  border-top: 1px solid var(--border-subtle);
   overflow: hidden;
   position: relative;
 }
 
-.ladies-only__inner {
+.ladies-only__container {
   max-width: 1360px;
   margin: 0 auto;
   padding: 0 var(--space-xl);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
 }
 
-/* ── Content ── */
-.ladies-only__content {
-  display: flex;
-  flex-direction: column;
+/* ── Top Editorial Split ── */
+.ladies-only__top {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px 72px;
+  align-items: end;
+  margin-bottom: 56px;
 }
 
 .ladies-only__eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold);
 }
 
 .ladies-only__eyebrow-line {
-  width: 40px;
+  width: 32px;
   height: 1px;
   background: var(--gold);
+  flex-shrink: 0;
 }
 
 .ladies-only__title {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-size: clamp(3.2rem, 5.8vw, 5.4rem);
   letter-spacing: 0.02em;
   color: var(--text-primary);
-  line-height: 0.95;
-  margin-bottom: 24px;
+  line-height: 0.92;
+  margin: 0;
 }
 
 .ladies-only__accent {
@@ -59,110 +60,145 @@
 }
 
 .ladies-only__desc {
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 36px;
-  max-width: 480px;
+  line-height: 1.75;
+  margin: 0 0 28px;
+  max-width: 520px;
 }
 
-/* ── Features List ── */
-.ladies-only__features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 48px;
-  list-style: none;
-  padding: 0;
-}
-
-.ladies-only__feature {
+.ladies-only__actions {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 0.85rem;
-  color: var(--text-primary);
-  font-weight: 500;
-  line-height: 1.4;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.ladies-only__check {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  background: rgba(201, 168, 76, 0.15);
-  color: var(--gold);
-  border-radius: 50%;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-/* ── Actions ── */
-.ladies-only__btn {
-  width: auto;
-  align-self: flex-start;
-}
-
-/* ── Image ── */
-.ladies-only__image-wrap {
+/* ── Wide Cinematic Photography Frame ── */
+.ladies-only__media-frame {
   position: relative;
-  height: 500px;
   width: 100%;
+  height: clamp(280px, 42vw, 520px);
   overflow: hidden;
-  will-change: clip-path; /* For GSAP wipe */
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 0;
+  will-change: clip-path;
 }
 
 .ladies-only__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
+  display: block;
 }
 
-.ladies-only__image-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to left,
-    rgba(8, 8, 8, 0.2) 0%,
-    rgba(8, 8, 8, 0.8) 100%
-  );
+/* ── 4-Pillar Hairline Strip ── */
+.ladies-only__pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border-subtle);
+  border-top: none;
 }
 
-/* ── Responsive ── */
-@media (max-width: 1100px) {
-  .ladies-only__inner {
-    gap: 40px;
-  }
+.ladies-only__pillar {
+  padding: 32px 28px;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: background var(--duration-mid) var(--ease-luxury);
 }
 
-@media (max-width: 900px) {
-  .ladies-only__inner {
+.ladies-only__pillar:last-child {
+  border-right: none;
+}
+
+.ladies-only__pillar:hover {
+  background: var(--bg-elevated);
+}
+
+.ladies-only__pillar-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 14px;
+  line-height: 1;
+}
+
+.ladies-only__pillar-title {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.ladies-only__pillar-desc {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .ladies-only__top {
     grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 40px;
   }
-  
-  .ladies-only__image-wrap {
-    height: 400px;
-    order: -1;
+
+  .ladies-only__pillars {
+    grid-template-columns: repeat(2, 1fr);
   }
-  
-  .ladies-only__features {
-    grid-template-columns: 1fr;
+
+  .ladies-only__pillar:nth-child(2) {
+    border-right: none;
+  }
+
+  .ladies-only__pillar:nth-child(1),
+  .ladies-only__pillar:nth-child(2) {
+    border-bottom: 1px solid var(--border-subtle);
   }
 }
 
+/* ── Mobile ── */
 @media (max-width: 600px) {
+  .ladies-only {
+    padding: 64px 0 56px;
+  }
+
+  .ladies-only__container {
+    padding: 0 var(--space-md);
+  }
+
   .ladies-only__title {
-    font-size: 2.8rem;
+    font-size: clamp(2.6rem, 12vw, 3.6rem);
   }
-  
-  .ladies-only__image-wrap {
-    height: 300px;
-  }
-  
-  .ladies-only__btn {
+
+  .ladies-only__actions {
+    flex-direction: column;
     width: 100%;
+  }
+
+  .ladies-only__btn,
+  .ladies-only__actions .btn-secondary {
+    width: 100%;
+  }
+
+  .ladies-only__pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .ladies-only__pillar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 24px 20px;
+  }
+
+  .ladies-only__pillar:last-child {
+    border-bottom: none;
   }
 }

@@ -23,3 +23,4 @@
 ## 3. Bing Webmaster Tools
 1. Sign in at https://www.bing.com/webmasters.
 2. Import directly from Google Search Console or verify via DNS, then submit `https://ttzfitness.in/sitemap.xml`.
+

@@ -3,23 +3,8 @@ import { Check, Clock, Phone } from 'lucide-react';
 import { motion } from 'motion/react';
 import useGSAPReveal from '../hooks/useGSAPReveal';
 import { SiteSettingsContext } from '../context/SiteSettingsContext';
+import { DEFAULT_MEMBERSHIP_PLANS } from '../data/chatbotKnowledge';
 import './Membership.css';
-
-/**
- * Membership — Horizontal table-style pricing.
- * All pricing data and phone/WhatsApp links preserved exactly.
- *
- * Enhancements:
- * - motion: card whileHover spring lift (y: -6px)
- * - motion: button whileTap scale press
- * - GSAP ScrollTrigger: cards stagger in from below
- */
-const PLANS = [
-  { duration: '1 Month',   price: '₹999',   bonus: null,            popular: false },
-  { duration: '3 Months',  price: '₹2,499', bonus: '1 Month Free',  popular: false },
-  { duration: '6 Months',  price: '₹4,499', bonus: '2 Months Free', popular: true  },
-  { duration: '12 Months', price: '₹7,999', bonus: '3 Months Free', popular: false },
-];
 
 const FEATURES = [
   'All Equipment Access',
@@ -31,6 +16,10 @@ const FEATURES = [
 const Membership = () => {
   const ref = useGSAPReveal();
   const settings = useContext(SiteSettingsContext);
+  const plans =
+    Array.isArray(settings?.membershipPlans) && settings.membershipPlans.length > 0
+      ? settings.membershipPlans.filter((p) => p.enabled !== false)
+      : DEFAULT_MEMBERSHIP_PLANS;
 
   return (
     <section id="membership" className="membership" ref={ref}>
@@ -58,9 +47,9 @@ const Membership = () => {
 
         {/* Plans — horizontal table, GSAP stagger + Motion hover */}
         <div className="membership__grid" data-stagger-parent>
-          {PLANS.map((plan, i) => (
+          {plans.map((plan) => (
             <motion.div
-              key={plan.duration}
+              key={plan.id || plan.duration}
               className={`membership__card${plan.popular ? ' membership__card--popular' : ''}`}
               data-stagger-child
               whileHover={{
@@ -81,7 +70,7 @@ const Membership = () => {
               </div>
 
               <ul className="membership__features">
-                {FEATURES.map((f) => (
+                {(Array.isArray(plan.features) && plan.features.length > 0 ? plan.features : FEATURES).map((f) => (
                   <li key={f} className="membership__feature">
                     <Check size={13} className="membership__check" />
                     <span>{f}</span>
@@ -90,7 +79,7 @@ const Membership = () => {
               </ul>
 
               <motion.a
-                href={`https://wa.me/${settings?.whatsappNumber}?text=Hi TTZ Fitness! I'd like to book the ${plan.duration} membership plan.`}
+                href={`https://wa.me/${settings?.whatsappNumber}?text=${encodeURIComponent(`Hi TTZ Fitness! I'd like to book the ${plan.duration} membership plan (${plan.price}${plan.bonus ? ` + ${plan.bonus}` : ''}).`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`membership__btn${plan.popular ? ' membership__btn--primary' : ''}`}

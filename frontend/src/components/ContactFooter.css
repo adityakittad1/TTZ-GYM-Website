@@ -91,7 +91,9 @@
 .cf__submit {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
+  min-height: 46px;
   background: var(--gold);
   color: #000;
   border: none;
@@ -318,6 +320,10 @@
 
   .cf__info-col {
     padding-top: 0;
+  }
+
+  .cf__footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
   .cf__footer-inner {

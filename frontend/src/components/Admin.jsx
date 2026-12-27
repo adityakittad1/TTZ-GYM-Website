@@ -1,5 +1,8 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useContext } from 'react';
 import axios from 'axios';
+import { SiteSettingsContext } from '../context/SiteSettingsContext';
+import AdminMembershipManager from './AdminMembershipManager';
+import AdminChatbotManager from './AdminChatbotManager';
 import './Admin.css';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || `http://${window.location.hostname}:8001`;
 
@@ -9,6 +12,7 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || `http://${window.locati
  * - View, upload, delete, reorder hero images
  */
 const Admin = () => {
+  const siteCtx = useContext(SiteSettingsContext);
   const [token, setToken] = useState(() => sessionStorage.getItem('ttz_admin_token') || '');
   const [loginData, setLoginData] = useState({ username: '', password: '' });
   const [loginError, setLoginError] = useState('');
@@ -192,7 +196,8 @@ const Admin = () => {
     setError('');
     try {
       await axios.put(`${BACKEND_URL}/api/settings/site`, siteSettings, { headers: authHeaders });
-      setSuccessMsg('Site details saved successfully!');
+      await siteCtx?.refreshSiteData?.();
+      setSuccessMsg('Site details saved & synced to website + chatbot!');
       setTimeout(() => setSuccessMsg(''), 3000);
     } catch (err) {
       setError('Failed to save site details');
@@ -358,6 +363,18 @@ const Admin = () => {
             {siteSettingsSaving ? 'Saving...' : 'Save Site Details'}
           </button>
         </div>
+
+        <AdminMembershipManager
+          token={token}
+          onNotify={(msg) => { setSuccessMsg(msg); setTimeout(() => setSuccessMsg(''), 3500); }}
+          onError={(msg) => setError(msg)}
+        />
+
+        <AdminChatbotManager
+          token={token}
+          onNotify={(msg) => { setSuccessMsg(msg); setTimeout(() => setSuccessMsg(''), 3500); }}
+          onError={(msg) => setError(msg)}
+        />
 
         {/* Upload */}
         <div className="admin__upload-area">

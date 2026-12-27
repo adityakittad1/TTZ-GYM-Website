@@ -21,3 +21,4 @@
 ## Verification Status
 - Verified production build (`yarn build`) and Chrome rendering.
 - Google Search Console verification, Bing Webmaster Tools, and GA4 property connection require business-owner account access (documented in `GOOGLE_SEARCH_CONSOLE_SETUP.md`).
+

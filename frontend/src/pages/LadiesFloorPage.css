@@ -1,0 +1,374 @@
+/* ================================================================
+   LADIES FLOOR PAGE (/ladies-fitness-floor) — Signature Experience
+   Original TTZ Black, White & Vibrant Yellow Identity
+   ================================================================ */
+
+.lfp {
+  background: var(--bg-void);
+  color: var(--text-primary);
+}
+
+.lfp__container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+
+/* ── 1. Intro ── */
+.lfp__intro {
+  padding: calc(var(--header-total-h, 112px) + 48px) 0 56px;
+  background: var(--bg-void);
+}
+
+.lfp__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 32px;
+  transition: color var(--duration-fast) var(--ease-snap);
+}
+
+.lfp__back:hover {
+  color: var(--gold);
+}
+
+.lfp__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.lfp__eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.lfp__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 6.4rem);
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+  color: var(--text-primary);
+  margin: 0 0 24px;
+}
+
+.lfp__title-accent {
+  display: block;
+  color: var(--gold);
+}
+
+.lfp__lead {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin: 0;
+}
+
+/* ── 2. Signature POV Video Stage ── */
+.lfp__video-section {
+  padding: 0 0 88px;
+  background: var(--bg-void);
+}
+
+.lfp__video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.lfp__video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.lfp__video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: none;
+}
+
+.lfp__video-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lfp__video-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lfp__ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.lfp__ctrl-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── 3. Atmosphere ── */
+.lfp__atmosphere {
+  padding: 88px 0;
+  background: var(--bg-base);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lfp__atmo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.lfp__section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  letter-spacing: 0.025em;
+  line-height: 1.02;
+  color: var(--text-primary);
+  margin: 14px 0 20px;
+}
+
+.lfp__body {
+  font-size: 0.95rem;
+  line-height: 1.78;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+}
+
+.lfp__atmo-media {
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  height: 420px;
+}
+
+.lfp__atmo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── 4. Pillars ── */
+.lfp__pillars-section {
+  padding: 0 0 88px;
+  background: var(--bg-base);
+}
+
+.lfp__pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border-subtle);
+}
+
+.lfp__pillar {
+  padding: 36px 28px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.lfp__pillar:last-child {
+  border-right: none;
+}
+
+.lfp__pillar-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.lfp__pillar-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+}
+
+.lfp__pillar-body {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ── 5. Visit & Enquiry ── */
+.lfp__visit {
+  padding: 80px 0 88px;
+  background: var(--bg-void);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lfp__visit-box {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lfp__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.lfp__meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.lfp__meta-icon {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.lfp__visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lfp__related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 28px;
+}
+
+.lfp__related a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.lfp__related a:hover {
+  color: var(--gold);
+}
+
+/* ── Tablet & Mobile ── */
+@media (max-width: 1024px) {
+  .lfp__atmo-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .lfp__pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lfp__pillar:nth-child(2) {
+    border-right: none;
+  }
+
+  .lfp__pillar:nth-child(1),
+  .lfp__pillar:nth-child(2) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 600px) {
+  .lfp__container {
+    padding: 0 var(--space-md);
+  }
+
+  .lfp__intro {
+    padding: calc(var(--header-nav-h, 72px) + 32px) 0 36px;
+  }
+
+  .lfp__video-section {
+    padding-bottom: 56px;
+  }
+
+  .lfp__video-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 14px;
+  }
+
+  .lfp__atmosphere {
+    padding: 56px 0;
+  }
+
+  .lfp__atmo-media {
+    height: 260px;
+  }
+
+  .lfp__pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .lfp__pillar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .lfp__pillar:last-child {
+    border-bottom: none;
+  }
+
+  .lfp__visit-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .lfp__visit-actions .btn-primary,
+  .lfp__visit-actions .btn-secondary {
+    width: 100%;
+  }
+}
+

@@ -53,3 +53,4 @@ const usePageSEO = ({ title, description, canonicalPath = '/', breadcrumbs = [] 
 };
 
 export default usePageSEO;
+

@@ -24,3 +24,4 @@
 | weight loss programme Aurangabad | Commercial / Service | Aurangabad | Unverified (check GKP) | Unverified | Medium | `/programs` |
 | nutrition coaching gym Sambhajinagar | Commercial / Service | Chhatrapati Sambhajinagar | Unverified (check GKP) | Unverified | Medium | `/programs` |
 | gym membership fees in Sambhajinagar | Transactional | Chhatrapati Sambhajinagar | Unverified (check GKP) | Unverified | High | `/membership` |
+

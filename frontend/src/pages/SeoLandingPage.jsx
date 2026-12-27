@@ -117,6 +117,13 @@ export const SeoLandingPage = ({ pageKey }) => {
   const settings = useContext(SiteSettingsContext);
   const cfg = PAGE_CONFIG[pageKey];
 
+  const liveHighlights =
+    pageKey === 'membership' && Array.isArray(settings?.membershipPlans) && settings.membershipPlans.length > 0
+      ? settings.membershipPlans
+          .filter((p) => p.enabled !== false)
+          .map((p) => `${p.duration}: ${p.price}${p.bonus ? ` (+ ${p.bonus})` : ''}${p.popular ? ' · Best Value' : ''}`)
+      : cfg.highlights;
+
   usePageSEO({
     title: cfg.title,
     description: cfg.description,
@@ -139,7 +146,7 @@ export const SeoLandingPage = ({ pageKey }) => {
           <p className="seo-page__lead">{cfg.lead}</p>
 
           <ul className="seo-page__highlights">
-            {cfg.highlights.map((item) => (
+            {liveHighlights.map((item) => (
               <li key={item} className="seo-page__highlight">
                 <Check size={15} className="seo-page__check" />
                 <span>{item}</span>
@@ -227,3 +234,4 @@ export const NotFoundPage = () => {
     </div>
   );
 };
+

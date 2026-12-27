@@ -24,12 +24,14 @@ import ContactFooter from './components/ContactFooter';   // Contact + Footer me
 // Floating action & scroll progress rail
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import ScrollProgressRail from './components/ScrollProgressRail';
+const Chatbot = lazy(() => import('./components/Chatbot/Chatbot'));
 
 // Brand entrance — shown once per page load on the main site
 import Preloader from './components/Preloader';
 
 // Admin & SEO Landing Pages
 import Admin from './components/Admin';
+import LadiesFloorPage from './pages/LadiesFloorPage';
 import { SeoLandingPage, NotFoundPage } from './pages/SeoLandingPage';
 
 /**
@@ -114,12 +116,17 @@ function App() {
 
         <Routes>
           <Route path="/"                     element={<MainSite />} />
-          <Route path="/ladies-fitness-floor" element={<SeoLandingPage pageKey="ladies" />} />
+          <Route path="/ladies-fitness-floor" element={<LadiesFloorPage />} />
           <Route path="/programs"             element={<SeoLandingPage pageKey="programs" />} />
           <Route path="/membership"           element={<SeoLandingPage pageKey="membership" />} />
           <Route path="/admin"                element={<Admin />} />
           <Route path="*"                     element={<NotFoundPage />} />
         </Routes>
+        {!window.location.pathname.startsWith('/admin') && (
+          <Suspense fallback={null}>
+            <Chatbot />
+          </Suspense>
+        )}
       </Router>
     </SiteSettingsProvider>
   );
